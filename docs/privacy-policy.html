@@ -33,10 +33,10 @@
     </header>
 
     <div class="hero">
-      <span class="badge">Effective Date: December 28, 2026</span>
+      <span class="badge">Effective Date: December 29, 2026</span>
       <h1>Privacy Policy</h1>
       <p class="lead">
-        Applies to <strong>My Gym Manager</strong> (<code>com.mygymmanager.app</code>, v1.3.7). Designed offline-first with zero advertising or behavioral tracking.
+        Applies to <strong>My Gym Manager</strong> (<code>com.mygymmanager.app</code>, v1.3.8). Designed offline-first with zero advertising or behavioral tracking.
       </p>
     </div>
 
@@ -47,6 +47,12 @@
         <li><strong>Member Data:</strong> Full name, phone number, optional email, gender, address, fitness goal, emergency contact, blood group, medical notes, member/progress photos, membership freeze/pause history, attendance check-ins/outs, streaks, personal records (PRs), and daily workout logs.</li>
         <li><strong>Optional Government ID / Aadhaar Fields (Strictly Local):</strong> Gym owners may optionally record an ID type (e.g., Aadhaar, PAN, Driving License, Passport), masked ID number, and ID photo. <strong>Raw ID numbers and ID photos stay strictly on the owner's device</strong> and are never uploaded to Supabase cloud servers.</li>
         <li><strong>Member Portal Credentials:</strong> Salted SHA-256 PIN hashes locally (<code>bcrypt</code> via <code>pgcrypto</code> when synced to Supabase) and random session tokens. Plaintext PINs are never stored on the server.</li>
+        <li><strong>Biometric Unlock &amp; Attendance Machine Logs:</strong>
+          <ul>
+            <li><strong>On-Device Fingerprint / Face Unlock (<code>USE_BIOMETRIC</code>):</strong> Handled strictly by Android's secure hardware <code>BiometricPrompt</code>. My Gym Manager never accesses, stores, or transmits raw fingerprint or face templates.</li>
+            <li><strong>External Biometric Attendance Logs (eSSL/ZKTeco, Hikvision MinMoe, Matrix COSEC, Realtime/BioMax):</strong> Importing a USB log or configuring optional Cloud Push processes only member IDs, attendance timestamps, check-in/out direction, and auth-method labels (e.g., "Fingerprint", "Face", "RFID Card"). Raw biometric templates are never collected or uploaded.</li>
+          </ul>
+        </li>
       </ul>
 
       <h2>2. How Data Is Stored &amp; Shared</h2>
@@ -62,7 +68,8 @@
       <ul>
         <li><code>CAMERA</code> — Optional profile/progress photos, gym branding images, local ID card photos, and offline OCR register scans.</li>
         <li><code>POST_NOTIFICATIONS</code> — Local daily reminders for expiring memberships and pending dues.</li>
-        <li><code>INTERNET</code> / <code>ACCESS_NETWORK_STATE</code> — Optional Google Drive backup and Supabase Cloud Sync / Member Portal access.</li>
+        <li><code>USE_BIOMETRIC</code> / <code>USE_FINGERPRINT</code> — Optional on-device fingerprint or face unlock for the Owner workspace via Android <code>BiometricPrompt</code> (no biometric data leaves the device).</li>
+        <li><code>INTERNET</code> / <code>ACCESS_NETWORK_STATE</code> — Optional Google Drive backup, Supabase Cloud Sync / Member Portal access, and optional biometric push webhooks when enabled.</li>
       </ul>
 
       <h2>4. Data Retention &amp; Deletion</h2>

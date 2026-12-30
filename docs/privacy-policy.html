@@ -36,7 +36,7 @@
       <span class="badge">Effective Date: December 29, 2026</span>
       <h1>Privacy Policy</h1>
       <p class="lead">
-        Applies to <strong>My Gym Manager</strong> (<code>com.mygymmanager.app</code>, v2.1.0). Designed offline-first with zero advertising or behavioral tracking.
+        Applies to <strong>My Gym Manager</strong> (<code>com.mygymmanager.app</code>, v2.2.0). Designed offline-first with zero advertising or behavioral tracking.
       </p>
     </div>
 
@@ -60,7 +60,7 @@
         <li><strong>On-Device Storage (Default):</strong> Records reside in a local SQLite database (<code>Room</code>) and private app storage. Android OS auto-backup is disabled (<code>allowBackup="false"</code>).</li>
         <li><strong>On-Device OCR Register Scanner:</strong> Text recognition runs <strong>entirely offline</strong> on your device via Google ML Kit (<code>com.google.mlkit:text-recognition</code>). Scanned images and raw text are never transmitted to external servers by the app.</li>
         <li><strong>Optional Google Drive Backup:</strong> When explicitly connected by the owner, backup archives are stored solely in the owner's own Google Drive using the limited <code>drive.file</code> scope.</li>
-        <li><strong>Optional Supabase Cloud Sync &amp; Member Portal:</strong> When signed in, non-ID gym records sync over HTTPS (<code>usesCleartextTraffic="false"</code>) to Supabase PostgreSQL with Row-Level Security (RLS) so each gym accesses only its own data. Members access only their own scoped profile via verified Gym Code + Phone + PIN/Invite Code RPCs.</li>
+        <li><strong>Optional Supabase Cloud Sync &amp; Member Portal:</strong> When signed in, non-ID gym records (and optional gym logo/banner, member profile photos, and progress photos) sync over HTTPS (<code>usesCleartextTraffic="false"</code>) to Supabase PostgreSQL and a private owner-scoped Storage bucket (<code>gym-media</code>) with Row-Level Security (RLS) so each gym accesses only its own data. <strong>Government ID numbers and ID card photos are never uploaded.</strong> Members access only their own scoped profile via verified Gym Code + Phone + PIN/Invite Code RPCs.</li>
         <li><strong>External Intents:</strong> UPI QR generation happens locally on device. Tapping Remind, Call, Share Invite, Share Digital ID, or Share PDF opens your chosen external app via Android intents; no automated background SMS or WhatsApp messages are sent.</li>
       </ul>
 
